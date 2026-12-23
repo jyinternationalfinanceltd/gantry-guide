@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where Tillkeep keeps what you count</title>
+<meta name="description" content="What Tillkeep stores on your iPhone, what leaves it only when you choose, and how to delete it.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --slab: #d4d0c8;
+  --slab-edge: #bdb8ae;
+  --paper: #fcfaf1;
+  --ink: #26241f;
+  --faint: #6b665b;
+  --rule: #b9b3a2;
+  --gold: #a98a12;
+  --gold-text: #7c6307;
+  --band: #efe7c3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --slab: #2a2926;
+    --slab-edge: #3a3834;
+    --paper: #383530;
+    --ink: #f1ede1;
+    --faint: #b4ad9d;
+    --rule: #5a554b;
+    --gold: #d9b82a;
+    --gold-text: #e6c84a;
+    --band: #46412f;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 28px 14px 60px;
+  background: var(--slab);
+  color: var(--ink);
+  font: 17px/1.6 -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--gold-text); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.roll {
+  position: relative;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.2rem 1.6rem 3rem;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--slab-edge), 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+.roll::before,
+.roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: linear-gradient(135deg, var(--slab) 50%, transparent 50%) 0 0 / 14px 9px repeat-x,
+              linear-gradient(225deg, var(--slab) 50%, transparent 50%) 0 0 / 14px 9px repeat-x;
+}
+.roll::before { top: 0; }
+.roll::after { bottom: 0; transform: scaleY(-1); }
+.hop {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  list-style: none;
+  font: 600 0.78rem/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hop a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  color: var(--faint);
+  text-decoration: none;
+  border: 1px dashed var(--rule);
+}
+.hop a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--band);
+  border-style: solid;
+  border-color: var(--gold);
+}
+h1 {
+  margin: 0 0 0.5rem;
+  font: 700 1.85rem/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: -0.01em;
+}
+.stamp {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--gold-text);
+  font: 600 0.8rem/1.3 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  transform: rotate(-1.2deg);
+}
+.lead { font-size: 1.04rem; }
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 2.4rem 0 0.8rem;
+  font: 700 1.04rem/1.35 ui-monospace, "SF Mono", Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.line .no { color: var(--gold-text); flex: none; }
+.line::after {
+  content: "";
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  align-self: flex-end;
+  margin-bottom: 0.3rem;
+  border-bottom: 2px dotted var(--rule);
+}
+.line span:last-child { order: 0; }
+p { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin-bottom: 0.45rem; }
+.tally {
+  width: 100%;
+  margin: 0 0 1.2rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+.tally th {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  text-align: left;
+  color: var(--faint);
+  font: 600 0.72rem/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+}
+.tally td {
+  padding: 0.6rem 0.6rem 0.6rem 0;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--rule);
+}
+.tally td:first-child { font-weight: 600; }
+.ask {
+  margin: 0 0 1.2rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 3px solid var(--gold);
+}
+.ask h3 { margin: 0 0 0.25rem; font-size: 1rem; line-height: 1.4; }
+.ask p { margin: 0; }
+.cut {
+  margin: 2.6rem 0 0;
+  padding-top: 1rem;
+  color: var(--faint);
+  font: 0.78rem/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-top: 2px dashed var(--rule);
+}
+@media (max-width: 30rem) {
+  body { padding: 18px 8px 44px; }
+  .roll { padding: 1.9rem 1.1rem 2.6rem; }
+  h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="roll">
+<ul class="hop">
+<li><a href="../data-handling/" aria-current="page">Privacy</a></li>
+<li><a href="../get-in-touch/">Help</a></li>
+</ul>
+<main>
+<h1>Where Tillkeep keeps what you count</h1>
+<p class="stamp">Effective date: 23 December 2026</p>
+<p class="lead">Tillkeep is a cash drawer counting app for iPhone, from JY INTERNATIONAL FINANCE LIMITED. Questions about this policy go to <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a>.</p>
+<p>Tillkeep has no server behind it. It does not send your counts anywhere, has no sign-in, shows no advertising and contains no analytics or tracking code. Tillkeep does not automatically send your drawers, closings or notes to JY INTERNATIONAL FINANCE LIMITED.</p>
+<h2 class="line"><span class="no">01</span><span>At a glance</span></h2>
+<table class="tally">
+<thead><tr><th scope="col">What</th><th scope="col">Where it lives</th><th scope="col">Who can read it</th></tr></thead>
+<tbody>
+<tr><td>Drawers, closings, unfinished counts, notes, "Counted by" names</td><td>Inside the app's storage on your iPhone</td><td>You, on that iPhone</td></tr>
+<tr><td>Settings (currency, order, number format, theme, haptics, last backup date)</td><td>iOS preferences of the app, on your iPhone</td><td>You, on that iPhone</td></tr>
+<tr><td>A PDF report, a CSV export or a JSON backup</td><td>Wherever you send or save it</td><td>You and whoever you choose to give it to</td></tr>
+<tr><td>An email you write to <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a></td><td>The mailbox of JY INTERNATIONAL FINANCE LIMITED</td><td>JY INTERNATIONAL FINANCE LIMITED and its email provider</td></tr>
+</tbody>
+</table>
+<h2 class="line"><span class="no">02</span><span>On your iPhone</span></h2>
+<p>Each drawer you set up holds a name, a currency, a float, a "Balanced within" margin, a color and, if you save one, a float mix. Each closing holds the date and time, the count of every note, coin, strap and roll, the float, cash sales, paid in, paid out, drops, the keep and take-out plan, and the optional "Counted by" and "Note" fields. A count you have not finished is kept as a draft so it survives closing the app. Your own denomination changes and custom currencies are stored the same way.</p>
+<p>All of this sits in the app's private folder. If a data file ever becomes unreadable, the app moves it aside under a new name instead of deleting it and offers a restore; that copy stays in the same private folder until you erase the data or remove the app.</p>
+<p>"Counted by" and "Note" are free text. If you type a colleague's name there, it is kept on your iPhone like everything else and appears in reports and exports you make. Please only type what the people involved would expect to see on a closing sheet.</p>
+<p>Sample closings, when you add them, are made up inside the app from a fixed table. They describe no real person or business.</p>
+<h2 class="line"><span class="no">03</span><span>When something leaves the iPhone</span></h2>
+<p>You choose when to share or export a file.</p>
+<ul>
+<li><strong>Share report</strong> draws a PDF of a closing. <strong>Export history (CSV)</strong> writes your closings as a spreadsheet file. Both are built at the moment you pick a destination in the iOS share sheet; the app keeps a working copy in its temporary folder, which iOS clears on its own schedule.</li>
+<li><strong>Back up data (JSON)</strong> saves a complete copy of your drawers, closings, drafts, denominations and settings to a place you choose in Files. The file is plain readable text and is not encrypted, so store it somewhere you trust.</li>
+<li><strong>Load a backup file</strong> reads only the file you pick and asks before it replaces anything.</li>
+</ul>
+<p>Once a file has gone to Mail, Messages, a cloud drive or another app, the rules of that service apply to it. Tillkeep does not learn where a file went or who opened it.</p>
+<p>If iCloud Backup or computer backups are switched on for your iPhone, iOS includes the app's data in them. Such backups belong to your Apple Account or your computer, and JY INTERNATIONAL FINANCE LIMITED cannot read them.</p>
+<h2 class="line"><span class="no">04</span><span>What the app never asks for</span></h2>
+<p>No account, password, phone number or payment card. No connection to a bank, card, payment terminal or point-of-sale system. No camera, photos, location, contacts, microphone, notifications or health data. No advertising identifier, and no request to track you.</p>
+<p>Tillkeep counts and records cash that you handle yourself. It does not hold, receive or transfer money, and nothing in it is a financial, payment or advisory service.</p>
+<h2 class="line"><span class="no">05</span><span>Information Apple may pass on</span></h2>
+<p>If you have agreed in iOS to share analytics with app developers, Apple may give JY INTERNATIONAL FINANCE LIMITED crash reports and usage statistics for Tillkeep. Apple prepares those reports under its own privacy policy, and they do not name you. Their single purpose here is locating faults in the app. To change the choice, open the iOS Settings app, tap Privacy &amp; Security, scroll to the bottom and open Analytics &amp; Improvements.</p>
+<h2 class="line"><span class="no">06</span><span>The Privacy and Help pages</span></h2>
+<p>The Privacy and Help links in the app's Settings tab open these pages in Safari. The web host receives the technical details any browser sends when loading a page. The pages themselves set no cookies and contain no counters, advertising or embedded content from other sites.</p>
+<h2 class="line"><span class="no">07</span><span>Writing to support</span></h2>
+<p>An email to <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a> is the one way personal data can reach JY INTERNATIONAL FINANCE LIMITED: your address, your name if your mail program adds it, and whatever you write or attach. If you attach a report or backup, it will contain the counts and names in it, so remove anything you would rather not send.</p>
+<p>Messages are read to answer you and, when they describe a fault, to fix it in a later version. They are not used for marketing, are not added to any list, and are not passed to anyone else except the email provider that carries them.</p>
+<p>People in the EU, the EEA, Britain and Switzerland: your message is handled because answering it is the reason it was sent, which the GDPR and the UK GDPR treat as a legitimate interest (Article 6(1)(f)).</p>
+<h2 class="line"><span class="no">08</span><span>Your rights</span></h2>
+<p>Laws in many places give you rights over personal data, for example the GDPR in Europe, California's privacy laws (CCPA as amended by the CPRA) and those of other US states, Canada's PIPEDA and Quebec's Law 25, Australia's Privacy Act 1988 where it applies, and Mexico's federal law on personal data held by private parties. They include the right to know what is held about you, to receive a copy, to have it corrected or deleted, and to object.</p>
+<p>In practice the only thing JY INTERNATIONAL FINANCE LIMITED can hold is your correspondence. To ask about your correspondence or request its deletion, write to <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a>. Everything else is on your iPhone and in your control: change it in the app, or delete it as described below.</p>
+<p>Personal information is never sold, and none of it is shared for advertising across sites or apps. If you are unhappy with an answer, you may complain to the data protection authority where you live.</p>
+<h2 class="line"><span class="no">09</span><span>Deleting your data</span></h2>
+<ul>
+<li>One closing: swipe left on it in History, or open it and tap Delete.</li>
+<li>One drawer and its closings: Edit drawer, then Delete drawer.</li>
+<li>Everything: Settings tab, Wipe everything. The app returns to its first screen.</li>
+<li>Removing Tillkeep from the iPhone also removes all of its stored data. Copies you exported, and older iPhone backups, are not touched by either step.</li>
+</ul>
+<h2 class="line"><span class="no">10</span><span>Children</span></h2>
+<p>Tillkeep is made for adults who handle a cash drawer at work, at events or for a club. It was not designed with young users in mind. No message from a child is kept on purpose, and a parent who thinks one has been sent can ask for it to be deleted.</p>
+<h2 class="line"><span class="no">11</span><span>Changes</span></h2>
+<p>If this policy changes, the effective date at the top changes with it. Should a future version ever start to send any data off the iPhone, this page and the App Store privacy details will say so ahead of that release.</p>
+<h2 class="line"><span class="no">12</span><span>Contact</span></h2>
+<p>JY INTERNATIONAL FINANCE LIMITED, <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a></p>
+</main>
+<p class="cut">Tillkeep &middot; counts stay on your iPhone</p>
+</div>
+</body>
+</html>

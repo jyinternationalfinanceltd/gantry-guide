@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tillkeep help</title>
+<meta name="description" content="Help with counting a drawer, closings, backups and exports in Tillkeep.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --slab: #d4d0c8;
+  --slab-edge: #bdb8ae;
+  --paper: #fcfaf1;
+  --ink: #26241f;
+  --faint: #6b665b;
+  --rule: #b9b3a2;
+  --gold: #a98a12;
+  --gold-text: #7c6307;
+  --band: #efe7c3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --slab: #2a2926;
+    --slab-edge: #3a3834;
+    --paper: #383530;
+    --ink: #f1ede1;
+    --faint: #b4ad9d;
+    --rule: #5a554b;
+    --gold: #d9b82a;
+    --gold-text: #e6c84a;
+    --band: #46412f;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 28px 14px 60px;
+  background: var(--slab);
+  color: var(--ink);
+  font: 17px/1.6 -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--gold-text); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.roll {
+  position: relative;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.2rem 1.6rem 3rem;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--slab-edge), 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+.roll::before,
+.roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: linear-gradient(135deg, var(--slab) 50%, transparent 50%) 0 0 / 14px 9px repeat-x,
+              linear-gradient(225deg, var(--slab) 50%, transparent 50%) 0 0 / 14px 9px repeat-x;
+}
+.roll::before { top: 0; }
+.roll::after { bottom: 0; transform: scaleY(-1); }
+.hop {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  list-style: none;
+  font: 600 0.78rem/1 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hop a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  color: var(--faint);
+  text-decoration: none;
+  border: 1px dashed var(--rule);
+}
+.hop a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--band);
+  border-style: solid;
+  border-color: var(--gold);
+}
+h1 {
+  margin: 0 0 0.5rem;
+  font: 700 1.85rem/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: -0.01em;
+}
+.stamp {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--gold-text);
+  font: 600 0.8rem/1.3 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  transform: rotate(-1.2deg);
+}
+.lead { font-size: 1.04rem; }
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 2.4rem 0 0.8rem;
+  font: 700 1.04rem/1.35 ui-monospace, "SF Mono", Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.line .no { color: var(--gold-text); flex: none; }
+.line::after {
+  content: "";
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  align-self: flex-end;
+  margin-bottom: 0.3rem;
+  border-bottom: 2px dotted var(--rule);
+}
+.line span:last-child { order: 0; }
+p { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin-bottom: 0.45rem; }
+.tally {
+  width: 100%;
+  margin: 0 0 1.2rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+.tally th {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  text-align: left;
+  color: var(--faint);
+  font: 600 0.72rem/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+}
+.tally td {
+  padding: 0.6rem 0.6rem 0.6rem 0;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--rule);
+}
+.tally td:first-child { font-weight: 600; }
+.ask {
+  margin: 0 0 1.2rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 3px solid var(--gold);
+}
+.ask h3 { margin: 0 0 0.25rem; font-size: 1rem; line-height: 1.4; }
+.ask p { margin: 0; }
+.cut {
+  margin: 2.6rem 0 0;
+  padding-top: 1rem;
+  color: var(--faint);
+  font: 0.78rem/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-top: 2px dashed var(--rule);
+}
+@media (max-width: 30rem) {
+  body { padding: 18px 8px 44px; }
+  .roll { padding: 1.9rem 1.1rem 2.6rem; }
+  h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="roll">
+<ul class="hop">
+<li><a href="../data-handling/">Privacy</a></li>
+<li><a href="../get-in-touch/" aria-current="page">Help</a></li>
+</ul>
+<main>
+<h1>Tillkeep help</h1>
+<p>Something not adding up? Write to <a href="mailto:company@jyinternationalfinanceltd.com">company@jyinternationalfinanceltd.com</a>. It helps to know which iPhone and iOS release you have, the Build number from the foot of the Settings tab, and the last few taps before things went wrong. Replies come from JY INTERNATIONAL FINANCE LIMITED.</p>
+<h2 class="line"><span class="no">01</span><span>Counting a drawer</span></h2>
+<div class="ask">
+<h3>How do I count a drawer?</h3>
+<p>On the Drawers tab, pick the drawer and tap Count drawer. Each note and coin of the drawer's currency has its own row: tap + and - or tap the number and type it on the keypad. Next field on the keypad jumps to the row below. The total updates as you go. When everything is counted, tap Next.</p>
+</div>
+<div class="ask">
+<h3>What goes on the Reconcile screen?</h3>
+<p>The float is filled in from the drawer. Add cash sales and, if you had them, paid in, paid out and drops (cash already taken out to the safe). Tillkeep adds these up into the amount the drawer should hold and compares it with what you counted. Tap Save closing when you are done.</p>
+</div>
+<div class="ask">
+<h3>What do Over, Short and Balanced mean?</h3>
+<p>Over: there is more cash in the drawer than expected. Short: there is less. Balanced: the two agree, or differ by no more than the drawer's Balanced within margin, which you set in Edit drawer. Leave cash sales empty and the closing is saved as not compared, without a result.</p>
+</div>
+<div class="ask">
+<h3>What is Keep and take out?</h3>
+<p>It splits the counted cash into what stays in the drawer as tomorrow's float and what you take out. Change any row by hand, tap Fill the rest to complete the float from what is left, or save the current split as the drawer's float mix to reuse it next time (Save as float mix works only while the closing uses the drawer's own float). If the drawer does not have the right notes and coins, the screen tells you by how much the float falls short.</p>
+</div>
+<div class="ask">
+<h3>I closed the app in the middle of a count.</h3>
+<p>The count is kept. The drawer's button reads Continue count; Start over throws the unfinished count away.</p>
+</div>
+<div class="ask">
+<h3>I saved a closing with a wrong number.</h3>
+<p>Open it from History and tap Edit to change the date, Counted by, the note or the expected amounts. The counted notes and coins stay fixed after saving, so a miscount means deleting the closing and counting again.</p>
+</div>
+<h2 class="line"><span class="no">02</span><span>Notes, coins, straps and rolls</span></h2>
+<div class="ask">
+<h3>Are the preset notes, coins, strap and roll sizes official?</h3>
+<p>No. They are convenient starting values that match common practice in many shops; they are not a standard set by any central bank, mint or bank, and practice differs between places. Some currencies start with no roll sizes at all. Check them against the cash you actually handle.</p>
+</div>
+<div class="ask">
+<h3>How do I change them?</h3>
+<p>Settings tab, Denominations, then the currency. Switch notes and coins on or off, type your own strap or roll size (0 hides that row on the count screen), add a value of your own, or tap Restore defaults. To count in bundles, turn on Straps and rolls in the menu of the count screen.</p>
+</div>
+<div class="ask">
+<h3>My currency is not in the list.</h3>
+<p>Choose Custom currency in Settings, Denominations. Give it a three-letter code, the number of decimal places, and the notes and coins you use.</p>
+</div>
+<h2 class="line"><span class="no">03</span><span>Backups, exports and moving to a new iPhone</span></h2>
+<div class="ask">
+<h3>How do I back up my data?</h3>
+<p>Settings tab, Back up data (JSON), then pick a folder in Files, for example iCloud Drive or On My iPhone. The date of the last backup appears under the button. The file is readable text without encryption; keep it somewhere private.</p>
+</div>
+<div class="ask">
+<h3>How do I restore it?</h3>
+<p>Settings tab, Load a backup file, then pick the backup file. Tillkeep shows how many drawers and closings will be replaced and changes nothing until you confirm. A file that is damaged or made by a newer version of the app is refused and your current data stays as it was.</p>
+</div>
+<div class="ask">
+<h3>Can I get my closings into a spreadsheet?</h3>
+<p>Settings tab, Export history (CSV), for every closing. The export from the History tab follows the filters that are active there. For a single closing, open it and tap Share report for a PDF with lines for two signatures.</p>
+</div>
+<h2 class="line"><span class="no">04</span><span>Deleting data</span></h2>
+<ul>
+<li>A single closing: swipe left on it in History, or open it and tap Delete.</li>
+<li>Sample closings: tap Delete sample closings on the Drawers tab or in Settings.</li>
+<li>A drawer and all its closings: Edit drawer, then Delete drawer. Archive keeps the closings instead.</li>
+<li>Everything: Settings tab, Wipe everything. This cannot be undone.</li>
+<li>Deleting the app from the iPhone removes all of its data too. Files you exported or backed up elsewhere are not affected.</li>
+</ul>
+<h2 class="line"><span class="no">05</span><span>Other questions</span></h2>
+<div class="ask">
+<h3>Is my data sent anywhere?</h3>
+<p>No. Tillkeep works without sign-in and without any server of its own; counts stay on the iPhone unless you share a report, export a file or make a backup. Details are in the privacy policy.</p>
+</div>
+<div class="ask">
+<h3>Is Tillkeep accounting software or a payment service?</h3>
+<p>No. It is a counting aid and a log: it adds up the figures you enter and keeps a record. It has no link to a cash register, a card reader or any financial institution, and no money passes through it. For anything your business is required to report, follow your own records and professional guidance.</p>
+</div>
+<div class="ask">
+<h3>Which languages does it support?</h3>
+<p>English, Spanish, French and Italian. The app follows the language order set for your iPhone; you can also pick a language for Tillkeep alone on its page in the iOS Settings app.</p>
+</div>
+</main>
+<p class="cut">Tillkeep &middot; counts stay on your iPhone</p>
+</div>
+</body>
+</html>
